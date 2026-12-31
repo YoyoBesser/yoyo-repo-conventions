@@ -32,7 +32,7 @@ def test_claude_md_rules(tmp_path):
         tmp_path,
         GOOD | {"CLAUDE.md": "rules here\n", "a/CLAUDE.md": "@AGENTS.md\n", "b/AGENTS.md": "x"},
     )
-    assert check_layout.problems(tmp_path) == [
+    assert check_layout.problems(tmp_path, []) == [
         "CLAUDE.md: must contain only `@AGENTS.md`",
         "a/CLAUDE.md: no AGENTS.md beside it",
         "b/AGENTS.md: no CLAUDE.md beside it",
@@ -41,3 +41,8 @@ def test_claude_md_rules(tmp_path):
 
 def test_runs_as_a_script(tmp_path, run_script):
     assert run_script("check_layout.py", str(write(tmp_path, GOOD))) == 0
+
+
+def test_exclude(tmp_path):
+    write(tmp_path, GOOD | {"dotfiles/claude/CLAUDE.md": "global rules\n", "vendor/x/AGENTS.md": "x"})
+    assert check_layout.problems(tmp_path, ["dotfiles/claude/CLAUDE.md", "vendor/**"]) == []

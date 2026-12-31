@@ -30,6 +30,7 @@ Set in the repo's `dagger.toml`. All default to empty.
 ```toml
 [modules.conventions.settings]
 python = ["tools"]                  # uv projects to lint and test
+layoutExclude = ["dotfiles/**"]     # CLAUDE.md / AGENTS.md files that are not repo instructions
 docLinksExclude = ["vendor/**"]     # on top of **/tests/**, **/test/**, docs/changelog/**
 lfsExclude = ["jekyll/assets/**"]   # binaries kept out of LFS on purpose
 ```

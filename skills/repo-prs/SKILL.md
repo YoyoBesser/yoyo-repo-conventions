@@ -28,7 +28,8 @@ The review agent is Baz (`baz-reviewer[bot]`). It reviews every push and shows u
 4. Push the fixes. Baz reviews again: go back to step 1. Done when Baz's latest run adds no new comments and every earlier one is fixed or answered.
 5. CI (`dagger-check`) must be green too.
 
-No Baz Reviewer check run within 10 minutes of a push: Baz may not be installed on the repo. Say so to the owner, don't wait forever.
+- Check run concluded `skipped` with title `Baz Reviewer hit rate limits`: Baz has an hourly review limit. Wait for it to reset, then comment `baz review` on the PR to request the review, and wait again.
+- No Baz Reviewer check run within 10 minutes of a push: Baz may not be installed on the repo. Say so to the owner, don't wait forever.
 
 ## Never merge
 

@@ -20,6 +20,10 @@ export class Conventions {
   @func()
   python: string[]
 
+  /** CLAUDE.md / AGENTS.md globs layout skips: files that are not repo instructions. */
+  @func()
+  layoutExclude: string[]
+
   /** Globs skipped by docLinks, on top of tests and docs/changelog. */
   @func()
   docLinksExclude: string[]
@@ -28,11 +32,18 @@ export class Conventions {
   @func()
   lfsExclude: string[]
 
-  constructor(ws: Workspace, python: string[] = [], docLinksExclude: string[] = [], lfsExclude: string[] = []) {
+  constructor(
+    ws: Workspace,
+    python: string[] = [],
+    layoutExclude: string[] = [],
+    docLinksExclude: string[] = [],
+    lfsExclude: string[] = [],
+  ) {
     this.source = ws.directory("/", { exclude: SKIP, gitignore: true })
     this.git = ws.git().directory()
     this.checks = core.currentModule().source().directory("checks")
     this.python = python
+    this.layoutExclude = layoutExclude
     this.docLinksExclude = docLinksExclude
     this.lfsExclude = lfsExclude
   }
@@ -58,7 +69,7 @@ export class Conventions {
   @func()
   @check()
   async layout(): Promise<void> {
-    await this.script("check_layout.py", []).sync()
+    await this.script("check_layout.py", this.layoutExclude).sync()
   }
 
   /** Markdown links and docs/ pointers in code resolve: skills/repo-docs. */
