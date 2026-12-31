@@ -1,0 +1,6 @@
+{
+  "name": "yoyo-repo-conventions",
+  "description": "Repo conventions for YoyoBesser repos: layout, tooling, CI, docs.",
+  "version": "0.1.0",
+  "author": { "name": "YoyoBesser" }
+}

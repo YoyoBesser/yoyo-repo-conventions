@@ -1,0 +1,11 @@
+{
+  "name": "yoyo-repo-conventions",
+  "owner": { "name": "YoyoBesser" },
+  "plugins": [
+    {
+      "name": "yoyo-repo-conventions",
+      "source": "./",
+      "description": "Repo conventions for YoyoBesser repos: layout, tooling, CI, docs."
+    }
+  ]
+}
