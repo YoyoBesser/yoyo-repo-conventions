@@ -8,6 +8,8 @@ description: How YoyoBesser repos write scripts and dev tooling - Python uv scri
 ## Scripts are Python + uv
 
 - Every script (tooling, automation, hooks, CI steps) is Python run with uv. No bash scripts. Bash only for a trivial one-line command, or where Python can't work. Write down why in a 1-line comment.
+- Where Python can't work: bootstrap that runs before uv is installed (machine setup), files sourced into a shell, shell hooks. List them in the repo's `AGENTS.md`.
+- Files vendored from upstream (theme starters, generated config) stay as upstream ships them. Say so in `AGENTS.md`.
 - Standalone script: PEP 723 header + uv shebang.
 
   ```python
