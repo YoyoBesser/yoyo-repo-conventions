@@ -1,0 +1,18 @@
+[modules.typescript-sdk]
+source = "dagger.io/sdk/typescript"
+
+[sdks.typescript]
+module = "typescript-sdk"
+
+[sdks.typescript.scopes.dagger]
+is-module = true
+name = "conventions"
+
+# This repo checks itself with its own module, like every repo that installs it.
+[modules.conventions]
+source = "dagger"
+
+[modules.conventions.settings]
+python = ["dagger/checks"]
+# Starter files hold placeholder doc pointers.
+docLinksExclude = ["templates/**"]

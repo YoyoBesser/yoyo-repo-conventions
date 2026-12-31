@@ -13,13 +13,14 @@ AGENTS.md        rules for agents and humans; table of folders
 CLAUDE.md        exactly one line: @AGENTS.md
 docs/            reference docs + changelog (see repo-docs)
 tools/           Python uv project for repo scripts (see repo-tooling)
-dagger.toml      Dagger workspace (see repo-ci)
-.dagger/         Dagger modules
-.github/         workflows that only call Dagger
+dagger.toml      Dagger workspace: conventions module + repo ci module (see repo-ci)
+dagger.lock
+.dagger/         the repo's own Dagger module, if any
+.github/         ci.yml that only calls Dagger, dependabot.yml
 .gitignore
 ```
 
-Add only what the repo needs. A docs-only repo has no `tools/` or `.dagger/`.
+Add only what the repo needs. A docs-only repo has no `tools/` or `.dagger/`, but still `dagger.toml` with the conventions module. The shared `layout` check enforces the required files.
 
 ## AGENTS.md
 

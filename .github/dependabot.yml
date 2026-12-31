@@ -1,0 +1,17 @@
+# Weekly, one grouped PR per ecosystem: skills/repo-tooling/SKILL.md
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /dagger/checks
+    schedule:
+      interval: weekly
+    groups:
+      all:
+        patterns: ["*"]
