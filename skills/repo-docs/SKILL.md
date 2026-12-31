@@ -16,7 +16,7 @@ Applies to all code and config: Python, TypeScript, Go, YAML, Dockerfile, HCL.
   # Untrusted input via env, never inline: docs/ci.md#script-injection
   ```
 
-- Link format: repo-relative path + heading anchor. The anchor must exist. Adding a link means adding the doc section in the same change.
+- Link format: repo-relative path + heading anchor. The anchor must exist. Adding a link means adding the doc section in the same change. The shared `docLinks` check enforces this.
 - No comment that restates the code. Nothing non-obvious, no comment.
 - Don't repeat docs in code, or code in docs. Link both ways: the doc section names the file it explains.
 

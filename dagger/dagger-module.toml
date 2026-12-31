@@ -1,0 +1,5 @@
+name = "conventions"
+
+[entrypoint]
+kind = "dang"
+source = "./entrypoint"
