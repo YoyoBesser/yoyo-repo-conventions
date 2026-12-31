@@ -59,7 +59,8 @@ Then add settings, the repo's own `ci` module and the workflow: [repo-ci skill](
 Repos pin the module by tag. A tag is `vX.Y.Z` and equals `version` in `.claude-plugin/plugin.json`, so skills and checks release together.
 
 - Release: merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
-- Upgrade a repo: change the `@vX.Y.Z` in its `dagger.toml`, run `dagger check`. Dependabot does not see Dagger module refs.
+- Upgrade a repo: change `@vX.Y.Z` in its `dagger.toml` and `ref` in its `.claude/settings.json` together, then `dagger check`. Dependabot sees neither.
+- Never point a repo at a branch: tags are reviewed releases.
 
 ## Working on the module
 

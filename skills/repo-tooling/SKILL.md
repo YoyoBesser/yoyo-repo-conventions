@@ -46,7 +46,7 @@ description: How YoyoBesser repos write scripts and dev tooling - Python uv scri
 ## Version pins
 
 - Pin every tool, image and action to an exact version, in one place per repo (lockfiles, `pyproject.toml`, workflow `uses:`, Dagger module constants). Never pin the same tool twice.
-- Pins Dependabot can't update (Dagger CLI `version:` in workflows, image and tool constants in Dagger modules, Dagger module `@vX.Y.Z` refs) carry where to check and when:
+- Pins Dependabot can't update (Dagger CLI `version:` in workflows, image and tool constants in Dagger modules, Dagger module `@vX.Y.Z` refs, the conventions plugin `ref` in `.claude/settings.json`) carry where to check and when:
 
   ```ts
   const UV_IMAGE = "ghcr.io/astral-sh/uv:0.14.0-python3.13-trixie" // latest: https://github.com/astral-sh/uv/releases (checked 2026-12-31)
