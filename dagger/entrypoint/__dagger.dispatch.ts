@@ -40,6 +40,9 @@ function rebuildConventions(state: any): Conventions {
     if (state["git"] !== undefined && state["git"] !== null) {
       __obj["git"] = __loadCoreObject(state["git"], "Directory")
     }
+    if (state["layoutExclude"] !== undefined && state["layoutExclude"] !== null) {
+      __obj["layoutExclude"] = (state["layoutExclude"] as any[]).map((__v) => __v)
+    }
     if (state["lfsExclude"] !== undefined && state["lfsExclude"] !== null) {
       __obj["lfsExclude"] = (state["lfsExclude"] as any[]).map((__v) => __v)
     }
@@ -64,6 +67,9 @@ async function serializeConventions(__obj: Conventions): Promise<any> {
   }
   if ((__obj as any)["git"] !== undefined && (__obj as any)["git"] !== null) {
     __state["git"] = await ((__obj as any)["git"]).id()
+  }
+  if ((__obj as any)["layoutExclude"] !== undefined && (__obj as any)["layoutExclude"] !== null) {
+    __state["layoutExclude"] = await Promise.all(((__obj as any)["layoutExclude"] as any[]).map(async (__v) => __v))
   }
   if ((__obj as any)["lfsExclude"] !== undefined && (__obj as any)["lfsExclude"] !== null) {
     __state["lfsExclude"] = await Promise.all(((__obj as any)["lfsExclude"] as any[]).map(async (__v) => __v))
@@ -104,9 +110,10 @@ async function invoke(
         case "": {
           const __arg_ws = args["ws"] === undefined || args["ws"] === null ? args["ws"] : __loadCoreObject(args["ws"], "Workspace")
           const __arg_python = args["python"] === undefined || args["python"] === null ? args["python"] : (args["python"] as any[]).map((__v) => __v)
+          const __arg_layoutExclude = args["layoutExclude"] === undefined || args["layoutExclude"] === null ? args["layoutExclude"] : (args["layoutExclude"] as any[]).map((__v) => __v)
           const __arg_docLinksExclude = args["docLinksExclude"] === undefined || args["docLinksExclude"] === null ? args["docLinksExclude"] : (args["docLinksExclude"] as any[]).map((__v) => __v)
           const __arg_lfsExclude = args["lfsExclude"] === undefined || args["lfsExclude"] === null ? args["lfsExclude"] : (args["lfsExclude"] as any[]).map((__v) => __v)
-          const __result = await new __module0.Conventions(__arg_ws, __arg_python, __arg_docLinksExclude, __arg_lfsExclude) as unknown as Conventions
+          const __result = await new __module0.Conventions(__arg_ws, __arg_python, __arg_layoutExclude, __arg_docLinksExclude, __arg_lfsExclude) as unknown as Conventions
           return await serializeConventions(__result)
         }
 

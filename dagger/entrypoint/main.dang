@@ -37,47 +37,49 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("actionlint", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("actionlint on .github/workflows, if the repo has any.")
-            .withSourceMap(sourceMap("src/index.ts", 103, 9))
+            .withSourceMap(sourceMap("src/index.ts", 114, 9))
             .withCheck,
         )
         .withFunction(
           function("base", typeDef.withObject("Container"))
             .withDescription("uv image with git, the convention scripts at /checks and the repo at /src.")
-            .withSourceMap(sourceMap("src/index.ts", 42, 3)),
+            .withSourceMap(sourceMap("src/index.ts", 53, 3)),
         )
         .withFunction(
           function("docLinks", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Markdown links and docs/ pointers in code resolve: skills/repo-docs.")
-            .withSourceMap(sourceMap("src/index.ts", 67, 9))
+            .withSourceMap(sourceMap("src/index.ts", 78, 9))
             .withCheck,
         )
         .withFunction(
           function("gitLfs", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Committed binaries are LFS pointers: docs/dagger-module.md#git-lfs")
-            .withSourceMap(sourceMap("src/index.ts", 74, 9))
+            .withSourceMap(sourceMap("src/index.ts", 85, 9))
             .withCheck,
         )
         .withFunction(
           function("layout", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("README, AGENTS.md, CLAUDE.md pairs, dependabot, changelog: skills/repo-layout.")
-            .withSourceMap(sourceMap("src/index.ts", 60, 9))
+            .withSourceMap(sourceMap("src/index.ts", 71, 9))
             .withCheck,
         )
         .withFunction(
           function("pythonProjects", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Each uv project in `python`: locked sync, ruff, pytest with the 100% gate.")
-            .withSourceMap(sourceMap("src/index.ts", 85, 9))
+            .withSourceMap(sourceMap("src/index.ts", 96, 9))
             .withCheck,
         )
-        .withField("docLinksExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "Globs skipped by docLinks, on top of tests and docs/changelog.", sourceMap: sourceMap("src/index.ts", 25, 3))
-        .withField("lfsExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "Globs skipped by gitLfs: binaries kept out of LFS on purpose.", sourceMap: sourceMap("src/index.ts", 29, 3))
+        .withField("docLinksExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "Globs skipped by docLinks, on top of tests and docs/changelog.", sourceMap: sourceMap("src/index.ts", 29, 3))
+        .withField("layoutExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "CLAUDE.md / AGENTS.md globs layout skips: files that are not repo instructions.", sourceMap: sourceMap("src/index.ts", 25, 3))
+        .withField("lfsExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "Globs skipped by gitLfs: binaries kept out of LFS on purpose.", sourceMap: sourceMap("src/index.ts", 33, 3))
         .withField("python", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "uv projects to lint and test, as repo-relative paths.", sourceMap: sourceMap("src/index.ts", 21, 3))
         .withConstructor(
           function("", typeDef.withObject("Conventions"))
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("src/index.ts", 31, 15))
-            .withArg("python", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 31, 30))
-            .withArg("docLinksExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 31, 53))
-            .withArg("lfsExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 31, 85)),
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("src/index.ts", 36, 5))
+            .withArg("python", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 37, 5))
+            .withArg("layoutExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 38, 5))
+            .withArg("docLinksExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 39, 5))
+            .withArg("lfsExclude", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), sourceMap: sourceMap("src/index.ts", 40, 5)),
         ),
     ]
   }

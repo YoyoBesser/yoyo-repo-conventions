@@ -44,5 +44,7 @@ def test_runs_as_a_script(tmp_path, run_script):
 
 
 def test_exclude(tmp_path):
-    write(tmp_path, GOOD | {"dotfiles/claude/CLAUDE.md": "global rules\n", "vendor/x/AGENTS.md": "x"})
+    write(
+        tmp_path, GOOD | {"dotfiles/claude/CLAUDE.md": "global rules\n", "vendor/x/AGENTS.md": "x"}
+    )
     assert check_layout.problems(tmp_path, ["dotfiles/claude/CLAUDE.md", "vendor/**"]) == []
