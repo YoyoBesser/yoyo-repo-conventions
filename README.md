@@ -8,7 +8,7 @@ Shared conventions for YoyoBesser repos, written for coding agents and humans. O
   - [repo-tooling](skills/repo-tooling/SKILL.md): Python uv scripts, tests, version pins.
   - [repo-ci](skills/repo-ci/SKILL.md): Dagger checks and thin GitHub Actions.
   - [repo-docs](skills/repo-docs/SKILL.md): thin comments, `docs/` as link targets, changelog.
-  - [repo-prs](skills/repo-prs/SKILL.md): wait for the review agent (Baz), fix every comment, never merge.
+  - [repo-prs](skills/repo-prs/SKILL.md): test locally, wait for green CI, never merge.
 - [Dagger module `conventions`](docs/dagger-module.md): the shared checks every repo's `dagger check` runs.
 - [templates/](templates/): starter files for a repo's own Dagger `ci` module.
 

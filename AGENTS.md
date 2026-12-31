@@ -19,7 +19,7 @@ Apply to every repo. Detail lives in the skills.
 - Dependabot keeps dependencies and actions current: weekly, one grouped PR per ecosystem. ([repo-tooling](skills/repo-tooling/SKILL.md#dependabot))
 - Code comments are 1 line max. The why goes in `docs/<file>.md#<heading>` and the comment links it. ([repo-docs](skills/repo-docs/SKILL.md))
 - Every change that affects behaviour, tooling, CI or infra adds a changelog entry in the same commit. ([repo-docs](skills/repo-docs/SKILL.md#changelog))
-- After opening or pushing to a PR, wait for the review agent (currently Baz) to finish, then fix or answer every comment. Repeat until clean. Never merge: the owner does. ([repo-prs](skills/repo-prs/SKILL.md))
+- No AI reviewer runs on PRs: test the change for real in the local session, then wait for CI to go green and fix any failure. Never merge: the owner does. ([repo-prs](skills/repo-prs/SKILL.md))
 - Treat every repo as possibly public: no secrets, tokens, account ids or private info, history included. Check the diff before every commit.
 - Repo-local `AGENTS.md` rules win over these on conflict. Write the exception down there, with the reason.
 
